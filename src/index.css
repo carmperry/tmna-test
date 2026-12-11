@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Theme: shadcn/ui neutral base, values ported from the Figma variable
+ * collection "shadcn · Toyota" (BDC Console wireframes file).
+ *
+ * Standard shadcn tokens keep their names. Project additions are grouped
+ * under "BDC Console additions" below.
+ */
+:root {
+  --radius: 0.625rem; /* 10px → sm 6, md 8, lg 10, xl 14 (matches Figma radius/*) */
+
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #171717;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --accent: #f5f5f5;
+  --accent-foreground: #171717;
+  --destructive: #dc2626;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #a3a3a3;
+
+  --chart-1: #2563eb;
+  --chart-2: #7c3aed;
+  --chart-3: #d97706;
+
+  /* BDC Console additions */
+  --brand: #eb0a1e; /* Toyota Red: logo mark and active tab only */
+  --success-muted: #c6f6d5; /* "ahead" pill background */
+  --success-foreground: #276b33; /* 5.4:1 on success-muted */
+  --destructive-muted: #fcdcdc; /* "behind" pill background */
+  --destructive-foreground: #b42318; /* 5.1:1 on destructive-muted */
+  --notice: #fffae2; /* first-visit data notice */
+  --nav: #0a0a0a;
+  --nav-foreground: #fafafa;
+  --nav-muted-foreground: #a3a3a3;
+  --nav-accent: #262626;
+}
+
+@theme inline {
+  /* Toyota Type renders where it is installed; Geist is the fallback. */
+  --font-sans: "Toyota Type", "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  /* The brand uses two weights (Regular, Semibold), so "medium" maps to semibold. */
+  --font-weight-medium: 600;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+
+  --color-brand: var(--brand);
+  --color-success-muted: var(--success-muted);
+  --color-success-foreground: var(--success-foreground);
+  --color-destructive-muted: var(--destructive-muted);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-notice: var(--notice);
+  --color-nav: var(--nav);
+  --color-nav-foreground: var(--nav-foreground);
+  --color-nav-muted-foreground: var(--nav-muted-foreground);
+  --color-nav-accent: var(--nav-accent);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
